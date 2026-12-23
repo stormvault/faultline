@@ -2101,6 +2101,9 @@ export interface SpriteConfig {
  * call `ctx.getImageData()`, wrap it in `try / catch` and fall back to raw `ctx.drawImage()`
  * in case an external asset fell back to `no-cors` loading.
  */
+/** Manifest id of the LCP-critical background; the only high-priority fetch. */
+const CRITICAL_ASSET_ID = 'bg_incident_bridge';
+
 export function useAssets(manifest: Record<string, string>) {
   const [assets, setAssets] = useState<Record<string, HTMLImageElement | null>>(
     {},
@@ -2113,7 +2116,20 @@ export function useAssets(manifest: Record<string, string>) {
   useEffect(() => {
     let cancelled = false;
     const currentManifest = JSON.parse(manifestStr) as Record<string, string>;
-    const urls = Object.entries(currentManifest);
+    // Deduplicate by URL: each unique URL is fetched/decoded once and the same
+    // HTMLImageElement is shared by every manifest id that points at it.
+    const idsByUrl = new Map<string, string[]>();
+    for (const [id, url] of Object.entries(currentManifest)) {
+      const ids = idsByUrl.get(url);
+      if (ids) ids.push(id);
+      else idsByUrl.set(url, [id]);
+    }
+    // The background is the LCP-critical image: start it first.
+    const urls = [...idsByUrl.entries()].sort(
+      (a, b) =>
+        Number(b[1].includes(CRITICAL_ASSET_ID)) -
+        Number(a[1].includes(CRITICAL_ASSET_ID)),
+    );
     if (urls.length === 0) {
       setIsReady(true);
       return;
@@ -2124,9 +2140,9 @@ export function useAssets(manifest: Record<string, string>) {
     const maxConcurrent = 6;
     const loadedAssets: Record<string, HTMLImageElement | null> = {};
 
-    const markDone = (id: string, img: HTMLImageElement | null) => {
+    const markDone = (ids: string[], img: HTMLImageElement | null) => {
       if (cancelled) return;
-      loadedAssets[id] = img;
+      for (const id of ids) loadedAssets[id] = img;
       loadedCount++;
       if (loadedCount === urls.length) {
         setAssets(loadedAssets);
@@ -2137,10 +2153,11 @@ export function useAssets(manifest: Record<string, string>) {
     };
 
     const loadSingle = (
-      id: string,
+      ids: string[],
       url: string,
       attempt: number,
       useCors: boolean,
+      triedPngFallback = false,
     ) => {
       if (cancelled) return;
       const img = new Image();
@@ -2149,24 +2166,45 @@ export function useAssets(manifest: Record<string, string>) {
       } else {
         img.removeAttribute('crossorigin');
       }
+      img.decoding = 'async';
+      // Only the LCP-critical image gets a high fetch priority.
+      if (ids.includes(CRITICAL_ASSET_ID)) {
+        img.fetchPriority = 'high';
+      }
       img.onload = () => {
-        markDone(id, img);
+        markDone(ids, img);
       };
       img.onerror = () => {
         if (cancelled) return;
         if (useCors) {
           // Retry on a brand-new HTMLImageElement without crossOrigin so Blink
           // never suppresses re-fetch or strips Corp SSO cookies.
-          loadSingle(id, url, attempt + 1, false);
+          loadSingle(ids, url, attempt + 1, false, triedPngFallback);
           return;
         }
         if (attempt < 3) {
           const delayMs = attempt === 1 ? 120 : 350;
-          setTimeout(() => loadSingle(id, url, attempt + 1, false), delayMs);
+          setTimeout(
+            () => loadSingle(ids, url, attempt + 1, false, triedPngFallback),
+            delayMs,
+          );
           return;
         }
-        console.warn(`[AssetPreloader] Failed to load asset: ${id} at ${url}`);
-        markDone(id, null);
+        if (!triedPngFallback && /\.webp(?=$|[?#])/i.test(url)) {
+          // Runtime fallback for hosts that do not serve the WebP transcode.
+          loadSingle(
+            ids,
+            url.replace(/\.webp(?=$|[?#])/i, '.png'),
+            0,
+            !isCorpSsoHostUrl(url),
+            true,
+          );
+          return;
+        }
+        console.warn(
+          `[AssetPreloader] Failed to load asset: ${ids.join(',')} at ${url}`,
+        );
+        markDone(ids, null);
       };
       img.src = url;
     };
@@ -2177,9 +2215,9 @@ export function useAssets(manifest: Record<string, string>) {
         nextIdx < urls.length &&
         nextIdx - loadedCount < maxConcurrent
       ) {
-        const [id, url] = urls[nextIdx++];
+        const [url, ids] = urls[nextIdx++];
         const useCors = !isCorpSsoHostUrl(url);
-        loadSingle(id, url, 0, useCors);
+        loadSingle(ids, url, 0, useCors);
       }
     };
 

@@ -339,7 +339,7 @@ export class FakePlaygroundSDK {
     });
 
     // Sort active players by score descending
-    const sortedPlayers = [...this.players].sort(
+    const sortedPlayers = this.players.toSorted(
       (a, b) => (b.score || 0) - (a.score || 0),
     );
 
@@ -497,7 +497,7 @@ export class FakePlaygroundSDK {
     );
 
     // Clear the parent document body completely
-    document.body.innerHTML = '';
+    document.body.replaceChildren();
     document.body.style.margin = '0';
     document.body.style.padding = '0';
     document.body.style.overflow = 'hidden';

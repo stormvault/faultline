@@ -639,7 +639,9 @@ export function BackgroundMusic({
       mode: 'cors',
       credentials: 'omit',
       signal: abortController.signal,
-    })
+      // Background music must never compete with critical sprite/script fetches.
+      priority: 'low',
+    } as RequestInit)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP error ${res.status}`);
         return res.arrayBuffer();
@@ -842,6 +844,7 @@ export function BackgroundMusic({
         ref={fallbackAudioRef}
         src={url}
         loop
+        preload={isPlaying && !effectiveMuted ? 'auto' : 'none'}
         muted={effectiveMuted}
         autoPlay={isPlaying && !effectiveMuted && !isDocumentHidden()}
         style={{display: 'none'}}

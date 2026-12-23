@@ -3552,7 +3552,7 @@ export default function App() {
 
         {/* Right Controls: Audio + Menu */}
         <div className="flex flex-wrap items-center gap-1 min-w-0 shrink-0">
-          <button
+          <button type="button"
             onClick={() => {
               const m = gameAudio.toggleMute();
               setSfxMuted(m);
@@ -3562,7 +3562,7 @@ export default function App() {
             className="shrink-0 min-h-[34px] min-w-[34px] rounded-lg bg-[#15202B] hover:bg-[#1E2E3E] border border-[#26384B] text-[#8AA0B4] hover:text-[#2DE2E6] flex items-center justify-center transition-colors">
             {sfxMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
           </button>
-          <button
+          <button type="button"
             onClick={() => {
               gameAudio.playCrispClick();
               setIsGameMenuOpen((prev) => !prev);
@@ -3620,7 +3620,7 @@ export default function App() {
                     </span>
                   ) : (
                     faultChecklist.slice(0, 4).map((item) => (
-                      <button
+                      <button type="button"
                         key={item.id}
                         onClick={() => {
                           if (!item.targetNodeId) return;
@@ -3690,7 +3690,7 @@ export default function App() {
                   )}
 
                   {undoStack.length > 0 && !isSimRunning && (
-                    <button
+                    <button type="button"
                       onClick={handleUndo}
                       aria-label="Quick Undo"
                       className="min-h-[28px] px-2 py-0.5 rounded-md bg-[#0B1117]/90 border border-[#26384B] hover:border-[#2DE2E6]/60 text-[#B8C9D9] hover:text-[#E6F1F8] text-[10px] font-mono font-bold flex items-center gap-1">
@@ -3699,7 +3699,7 @@ export default function App() {
                     </button>
                   )}
 
-                  <button
+                  <button type="button"
                     onClick={() => setShowHintBanner((v) => !v)}
                     aria-label="Hint"
                     className={`min-h-[28px] px-2 py-0.5 rounded-md border text-[10px] font-mono font-bold flex items-center gap-1 transition-colors ${
@@ -3733,7 +3733,7 @@ export default function App() {
                         </div>
                       )}
                     </div>
-                    <button
+                    <button type="button"
                       onClick={() => setShowHintBanner(false)}
                       aria-label="Close hint"
                       className="p-1 rounded-md bg-[#15202B] hover:bg-[#1E2E3E] border border-[#26384B] hover:border-[#2DE2E6]/70 text-[#CBD5E1] hover:text-white shrink-0 transition-colors">
@@ -3768,7 +3768,7 @@ export default function App() {
                         </div>
                       </div>
                     </div>
-                    <button
+                    <button type="button"
                       onClick={() => setInspectorNodeId(null)}
                       aria-label="Close inspector"
                       className="text-[#8AA0B4] hover:text-white shrink-0 p-0.5">
@@ -3795,7 +3795,7 @@ export default function App() {
 
                   <div className="flex flex-col gap-1.5">
                     {inspectorSuggestedMod && (
-                      <button
+                      <button type="button"
                         onClick={() => {
                           installModuleOnNode(
                             inspectorNode.id,
@@ -3813,7 +3813,7 @@ export default function App() {
                     )}
 
                     {inspectorNodeFaultEdge && (
-                      <button
+                      <button type="button"
                         onClick={() => toggleEdge(inspectorNodeFaultEdge.id)}
                         className="w-full min-h-[34px] px-2 py-1 rounded-lg bg-[#34161F] hover:bg-[#471D2A] border border-[#FF4D6D]/70 text-[#FFB3C1] text-[10.5px] font-bold flex items-center justify-center gap-1 transition-colors">
                         <ScissorsGlyph size={12} />
@@ -3822,7 +3822,7 @@ export default function App() {
                     )}
 
                     {inspectorInstalledMod && (
-                      <button
+                      <button type="button"
                         onClick={() => installModuleOnNode(inspectorNode.id, null)}
                         className="w-full min-h-[32px] px-2 py-1 rounded-lg bg-[#15202B] hover:bg-[#1E2E3E] border border-[#26384B] text-[#F6AE2D] text-[10px] font-mono font-bold transition-colors">
                         Remove / Refund (+
@@ -3843,7 +3843,7 @@ export default function App() {
                     const cantAfford = forecast.remainingCredits < mod.cost;
                     const needMore = mod.cost - forecast.remainingCredits;
                     return (
-                      <button
+                      <button type="button"
                         key={modId}
                         onClick={() => {
                           gameAudio.playEquipTick(modIdx);
@@ -3894,7 +3894,7 @@ export default function App() {
                   <div className="w-px h-9 bg-[#26384B] mx-0.5 shrink-0" />
 
                   {/* Cut Mode Toggle */}
-                  <button
+                  <button type="button"
                     onClick={() => {
                       gameAudio.playCrispClick();
                       setSelectedModule(null);
@@ -3918,7 +3918,7 @@ export default function App() {
                   </button>
 
                   {/* Undo */}
-                  <button
+                  <button type="button"
                     onClick={handleUndo}
                     disabled={undoStack.length === 0 || isSimRunning}
                     aria-label="Undo"
@@ -3930,7 +3930,7 @@ export default function App() {
 
                   {/* Auto / Step toggle while running */}
                   {isSimRunning && (
-                    <button
+                    <button type="button"
                       onClick={() => {
                         gameAudio.playCrispClick();
                         setAutoAdvanceTicks((a) => !a);
@@ -3941,7 +3941,7 @@ export default function App() {
                   )}
 
                   {/* Prominent Advance Clock CTA */}
-                  <button
+                  <button type="button"
                     onClick={triggerAdvanceClock}
                     disabled={isSimRunning && autoAdvanceTicks}
                     data-testid="advance-clock-button"
@@ -4000,12 +4000,12 @@ export default function App() {
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
-                <button
+                <button type="button"
                   onClick={repairPrerequisite}
                   className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#15202B] hover:bg-[#1E2E3E] border border-[#2DE2E6]/50 text-[#2DE2E6] text-[11px] font-bold">
                   Repair Prerequisite
                 </button>
-                <button
+                <button type="button"
                   onClick={retryAtBoard}
                   className="min-h-[34px] px-2.5 py-1 rounded-lg bg-[#FF4D6D] hover:bg-[#FF6B85] text-white text-[11px] font-bold">
                   Retry Board
@@ -4107,7 +4107,7 @@ export default function App() {
                     !opt.isCollision;
                   const isRevealCorrect = probeFeedback && opt.isCollision;
                   return (
-                    <button
+                    <button type="button"
                       key={opt.id}
                       disabled={Boolean(probeFeedback)}
                       onClick={() => answerProbe(opt.id)}
@@ -4148,7 +4148,7 @@ export default function App() {
               )}
 
               <div className="flex items-center justify-between gap-2 pt-0.5">
-                <button
+                <button type="button"
                   onClick={() => {
                     gameAudio.playCircuitBreakerFlip(2);
                     setPhase('LIVE_BOARD');
@@ -4158,7 +4158,7 @@ export default function App() {
                   Skip to Board →
                 </button>
                 {probeFeedback && (
-                  <button
+                  <button type="button"
                     autoFocus
                     onClick={advanceFromProbe}
                     className="min-h-[44px] px-5 py-2 rounded-lg bg-[#2DE2E6] hover:bg-[#5AF0F3] text-[#071316] font-bold text-sm">
@@ -4223,7 +4223,7 @@ export default function App() {
                   const found = flaggedDiffIds.includes(line.id);
                   const isShaking = shakingLineId === line.id;
                   return (
-                    <button
+                    <button type="button"
                       key={line.id}
                       onClick={() => toggleDiffLine(line.id)}
                       className={`w-full text-left px-2.5 py-2 border-b border-[#14202C] last:border-b-0 flex items-start gap-2.5 text-[11px] sm:text-xs transition-colors ${
@@ -4264,7 +4264,7 @@ export default function App() {
               )}
 
               <div className="flex items-center justify-end gap-2 pt-0.5">
-                <button
+                <button type="button"
                   onClick={() => {
                     gameAudio.playCircuitBreakerFlip(2);
                     setPhase('LIVE_BOARD');
@@ -4332,7 +4332,7 @@ export default function App() {
                         {label: 'Blast Radius', pct: 92, color: THEME.crimson},
                       ];
                   return (
-                    <button
+                    <button type="button"
                       key={opt.id}
                       disabled={Boolean(tradeoffResult)}
                       onClick={() => answerTradeoff(opt.id)}
@@ -4391,7 +4391,7 @@ export default function App() {
               )}
 
               {tradeoffResult && (
-                <button
+                <button type="button"
                   autoFocus
                   onClick={proceedAfterTradeoff}
                   className="w-full min-h-[48px] px-5 py-2.5 rounded-lg bg-[#38E58B] hover:bg-[#52F09E] text-[#081310] font-bold text-sm">
@@ -4449,7 +4449,7 @@ export default function App() {
 
               {currentScenario.isGenerated ? (
                 <div className="w-full flex flex-col gap-2">
-                  <button
+                  <button type="button"
                     autoFocus
                     onClick={() => launchNextGeneratedIncident(true)}
                     className="w-full min-h-[48px] px-5 py-2.5 rounded-lg bg-[#38E58B] hover:bg-[#52F09E] text-[#081310] font-bold text-sm sm:text-base flex items-center justify-center gap-2">
@@ -4457,12 +4457,12 @@ export default function App() {
                     <span>Generate Next Incident →</span>
                   </button>
                   <div className="w-full grid grid-cols-2 gap-2">
-                    <button
+                    <button type="button"
                       onClick={() => launchScenarioDef(currentScenario, 0)}
                       className="min-h-[44px] px-3 py-2 rounded-lg bg-[#15202B] hover:bg-[#1E2E3E] border border-[#26384B] text-[#E6F1F8] text-xs font-bold">
                       Replay Digest
                     </button>
-                    <button
+                    <button type="button"
                       onClick={() => {
                         setGameState((prev) => ({...prev, status: 'START'}));
                         setShowDagSelector(true);
@@ -4474,7 +4474,7 @@ export default function App() {
                 </div>
               ) : (
                 <div className="w-full flex flex-col gap-2">
-                  <button
+                  <button type="button"
                     autoFocus
                     onClick={() =>
                       loadScenario(currentScenario.index + 1, gameState.score)
@@ -4482,7 +4482,7 @@ export default function App() {
                     className="w-full min-h-[48px] px-6 py-2.5 rounded-lg bg-[#38E58B] hover:bg-[#52F09E] text-[#081310] font-bold text-base">
                     Launch Scenario {currentScenario.index + 1} →
                   </button>
-                  <button
+                  <button type="button"
                     onClick={() => launchNextGeneratedIncident(true)}
                     className="w-full min-h-[44px] px-4 py-2 rounded-lg bg-[#15202B] hover:bg-[#1E2E3E] border border-[#2DE2E6]/50 text-[#2DE2E6] font-bold text-xs sm:text-sm">
                     Generate Next Incident →
@@ -4522,7 +4522,7 @@ export default function App() {
               </p>
 
               <div className="w-full grid grid-cols-1 [@media(max-height:450px)]:grid-cols-2 gap-2">
-                <button
+                <button type="button"
                   onClick={initGame}
                   autoFocus
                   data-testid="start-button"
@@ -4530,7 +4530,7 @@ export default function App() {
                   <Play size={18} />
                   <span>START INCIDENT</span>
                 </button>
-                <button
+                <button type="button"
                   onClick={() => {
                     gameAudio.playCrispClick();
                     setShowDagSelector(true);
@@ -4563,7 +4563,7 @@ export default function App() {
                     : ''}
                 </span>
               </div>
-              <button
+              <button type="button"
                 onClick={() => setShowDagSelector(false)}
                 className="min-h-[38px] px-3 rounded-lg bg-[#15202B] border border-[#26384B] text-[#8AA0B4] hover:text-white text-xs font-bold flex items-center gap-1 shrink-0">
                 <ArrowLeft size={14} /> Back
@@ -4588,7 +4588,7 @@ export default function App() {
 
               <div className="flex flex-wrap items-center gap-1">
                 {DOMAIN_FILTERS.map((df) => (
-                  <button
+                  <button type="button"
                     key={df}
                     onClick={() => {
                       gameAudio.playCrispClick();
@@ -4610,7 +4610,7 @@ export default function App() {
                     Tier
                   </span>
                   <div className="flex items-center gap-1">
-                    <button
+                    <button type="button"
                       onClick={() => setGenTier((t) => (t <= 1 ? 0 : t - 1))}
                       aria-label="Decrease Tier"
                       className="min-w-[40px] min-h-[40px] rounded bg-[#0E141B] hover:bg-[#1E2E3E] border border-[#26384B] text-[#E6F1F8] font-bold text-sm">
@@ -4619,7 +4619,7 @@ export default function App() {
                     <span className="min-w-[58px] text-center text-xs font-mono font-bold text-[#F6AE2D]">
                       {genTier === 0 ? `Auto T${resolvedGenTier}` : `T${genTier}`}
                     </span>
-                    <button
+                    <button type="button"
                       onClick={() =>
                         setGenTier((t) =>
                           t === 0 ? resolvedGenTier + 1 : t + 1,
@@ -4651,7 +4651,7 @@ export default function App() {
                     aria-label="Incident Seed"
                     className="flex-1 min-w-0 min-h-[40px] px-2 py-1 rounded bg-[#0E141B] border border-[#26384B] text-[#E6F1F8] text-xs font-mono focus:outline-none focus:border-[#2DE2E6]"
                   />
-                  <button
+                  <button type="button"
                     onClick={() => {
                       gameAudio.playHoverMicroTone();
                       setGenSeed(generateSeedString());
@@ -4663,7 +4663,7 @@ export default function App() {
                 </div>
               </div>
 
-              <button
+              <button type="button"
                 onClick={() => {
                   gameAudio.playConfirmSelect();
                   launchGeneratedScenario({scoreNum: 0});
@@ -4680,7 +4680,7 @@ export default function App() {
                     Recent:
                   </span>
                   {proceduralStats.recentGeneratedDigests.slice(0, 4).map((r) => (
-                    <button
+                    <button type="button"
                       key={r.digest}
                       onClick={() => {
                         gameAudio.playCrispClick();
@@ -4719,7 +4719,7 @@ export default function App() {
                   ),
                 ).slice(0, 5);
                 return (
-                  <button
+                  <button type="button"
                     key={sc.digest}
                     onClick={() => loadScenario(sc.index, 0)}
                     className="w-full min-h-[60px] p-2.5 sm:p-3 rounded-xl bg-[#15202B] hover:bg-[#1A2936] border border-[#26384B] hover:border-[#2DE2E6] text-left flex items-center justify-between gap-3 transition-colors">
@@ -4776,7 +4776,7 @@ export default function App() {
               Game Menu
             </h2>
 
-            <button
+            <button type="button"
               autoFocus
               onClick={() => {
                 gameAudio.playCrispClick();
@@ -4788,7 +4788,7 @@ export default function App() {
             </button>
 
             <div className="w-full grid grid-cols-2 gap-2 [@media(max-height:450px)]:gap-1.5">
-              <button
+              <button type="button"
                 onClick={() => {
                   gameAudio.playCrispClick();
                   setIsGameMenuOpen(false);
@@ -4808,7 +4808,7 @@ export default function App() {
                 <RotateCw size={15} />
                 Try Level Again
               </button>
-              <button
+              <button type="button"
                 onClick={() => {
                   gameAudio.playCrispClick();
                   setIsHowToPlayOpen(true);
@@ -4817,7 +4817,7 @@ export default function App() {
                 <HelpCircle size={15} />
                 How to Play
               </button>
-              <button
+              <button type="button"
                 onClick={() => {
                   const m = gameAudio.toggleMute();
                   setSfxMuted(m);
@@ -4826,25 +4826,25 @@ export default function App() {
                 {sfxMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
                 SFX: {sfxMuted ? 'Off' : 'On'}
               </button>
-              <button
+              <button type="button"
                 onClick={() => setMusicMuted((m) => !m)}
                 className="min-h-[48px] px-2 py-2 rounded-xl bg-[#15202B] hover:bg-[#1E2E3E] border border-[#26384B] text-[#E6F1F8] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
                 {musicMuted ? <VolumeX size={15} /> : <Volume2 size={15} />}
                 Music: {musicMuted ? 'Off' : 'On'}
               </button>
-              <button
+              <button type="button"
                 onClick={() => setAssistOn((a) => !a)}
                 className="min-h-[48px] px-2 py-2 rounded-xl bg-[#15202B] hover:bg-[#1E2E3E] border border-[#26384B] text-[#E6F1F8] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
                 <Shield size={15} />
                 Assist: {assistOn ? 'On' : 'Off'}
               </button>
-              <button
+              <button type="button"
                 onClick={() => setReduceMotion((r) => !r)}
                 className="min-h-[48px] px-2 py-2 rounded-xl bg-[#15202B] hover:bg-[#1E2E3E] border border-[#26384B] text-[#E6F1F8] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
                 <Activity size={15} />
                 Motion: {reduceMotion ? 'Low' : 'Full'}
               </button>
-              <button
+              <button type="button"
                 onClick={quitToMenu}
                 className="col-span-2 min-h-[48px] [@media(max-height:450px)]:min-h-[42px] px-2 py-2 [@media(max-height:450px)]:py-1.5 rounded-xl bg-[#2C141B] hover:bg-[#3E1B24] border border-[#FF4D6D]/50 text-[#FFD0D9] text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
                 <Home size={15} />
@@ -4892,7 +4892,7 @@ export default function App() {
                 edge · U undoes · Esc cancels tool or opens Game Menu.
               </p>
             </div>
-            <button
+            <button type="button"
               autoFocus
               onClick={() => {
                 gameAudio.playCrispClick();
@@ -4915,17 +4915,17 @@ export default function App() {
           icon={<RotateCw size={20} />}
           tone="danger">
           <div className="mt-3 w-full grid grid-cols-1 [@media(max-height:450px)]:grid-cols-2 gap-2">
-            <button
+            <button type="button"
               onClick={repairPrerequisite}
               className="w-full min-h-[48px] px-4 py-2 rounded-full bg-[#15202B] hover:bg-[#1E2E3E] border border-[#F6AE2D]/60 text-[#F6AE2D] font-bold text-sm">
               Repair Prerequisite
             </button>
-            <button
+            <button type="button"
               onClick={retryAtBoard}
               className="w-full min-h-[48px] px-4 py-2 rounded-full bg-[#15202B] hover:bg-[#1E2E3E] border border-[#2DE2E6]/60 text-[#2DE2E6] font-bold text-sm">
               Retry Board + Hint
             </button>
-            <button
+            <button type="button"
               onClick={quitToMenu}
               className="w-full [@media(max-height:450px)]:col-span-2 min-h-[44px] px-4 py-2 rounded-full bg-[#15202B] hover:bg-[#1E2E3E] border border-[#26384B] text-[#E6F1F8] font-bold text-sm">
               Quit to Menu
@@ -4944,13 +4944,13 @@ export default function App() {
           icon={<Trophy size={20} />}
           tone="victory">
           <div className="mt-3 w-full flex flex-col gap-2">
-            <button
+            <button type="button"
               onClick={() => launchNextGeneratedIncident(true)}
               className="w-full min-h-[48px] px-4 py-2 rounded-full bg-[#2DE2E6] hover:bg-[#5AF0F3] text-[#071316] font-bold text-sm flex items-center justify-center gap-2">
               <Sparkles size={16} />
               <span>Generate Next Incident →</span>
             </button>
-            <button
+            <button type="button"
               onClick={quitToMenu}
               className="w-full min-h-[48px] px-4 py-2 rounded-full bg-[#15202B] hover:bg-[#1E2E3E] border border-[#38E58B]/50 text-[#E6F1F8] font-bold text-sm">
               Return to Title
