@@ -1,0 +1,86 @@
+{
+  "schema": [
+    {
+      "name": "p99LimitMs",
+      "type": "number",
+      "label": "p99 Latency Cap (ms)",
+      "default": 1800,
+      "min": 1200,
+      "max": 2600,
+      "step": 100
+    },
+    {
+      "name": "ticksPerWave",
+      "type": "number",
+      "label": "Fault Ticks Per Wave",
+      "default": 4,
+      "min": 2,
+      "max": 6,
+      "step": 1
+    },
+    {
+      "name": "scenario1Budget",
+      "type": "number",
+      "label": "Scenario 1 Credits",
+      "default": 180,
+      "min": 120,
+      "max": 300,
+      "step": 20
+    },
+    {
+      "name": "scenario2Budget",
+      "type": "number",
+      "label": "Scenario 2 Credits",
+      "default": 240,
+      "min": 160,
+      "max": 360,
+      "step": 20
+    },
+    {
+      "name": "scenario3Budget",
+      "type": "number",
+      "label": "Scenario 3 Credits",
+      "default": 300,
+      "min": 200,
+      "max": 440,
+      "step": 20
+    },
+    {
+      "name": "basePacketSpeed",
+      "type": "number",
+      "label": "Packet Flow Speed",
+      "default": 0.48,
+      "min": 0.2,
+      "max": 1.0,
+      "step": 0.04
+    },
+    {
+      "name": "assistToleranceMs",
+      "type": "number",
+      "label": "Assist Latency Margin (ms)",
+      "default": 250,
+      "min": 100,
+      "max": 500,
+      "step": 50
+    },
+    {
+      "name": "defaultMusicVolume",
+      "type": "number",
+      "label": "Default Music Volume",
+      "default": 0.18,
+      "min": 0,
+      "max": 0.8,
+      "step": 0.02
+    }
+  ],
+  "values": {
+    "p99LimitMs": 1800,
+    "ticksPerWave": 4,
+    "scenario1Budget": 180,
+    "scenario2Budget": 240,
+    "scenario3Budget": 300,
+    "basePacketSpeed": 0.48,
+    "assistToleranceMs": 250,
+    "defaultMusicVolume": 0.18
+  }
+}
